@@ -1,0 +1,92 @@
+
+<!-- Header / Navbar -->
+<header class="header">
+  <div class="container header-inner">
+    <div class="brand-wrap">
+      <div class="logo" aria-hidden="true">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="12" r="10" fill="#10B981"/>
+          <path d="M7 12c1-2 3-3 5-3s4 1 5 3" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="brand">Rahma's Groceries</div>
+    </div>
+
+    <nav class="nav">
+      <ul class="nav-links">
+        <li><a routerLink="/store">Store</a></li>
+        <li><a routerLink="/categories">Categories</a></li>
+        <li><a routerLink="/about">About</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a routerLink="/cart" class="nav-cart" aria-label="cart">🛒<span class="visually-hidden">Cart</span>
+          <span class="cart-badge" *ngIf="cartCount">{{ cartCount }}</span>
+        </a>
+        <button class="login-btn" (click)="onLoginClick()">Login</button>
+        <button class="hamburger" aria-label="menu" (click)="toggleMobileMenu()">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="container hero-inner">
+    <h1 class="hero-title">Fresh Groceries Delivered to Your Door</h1>
+    <p class="hero-sub">Shop quality fruits, vegetables, dairy and more — delivered fast in Accra.</p>
+    <div class="hero-actions">
+      <a routerLink="/store" class="btn-primary">Start Shopping →</a>
+      <input class="search-input" placeholder="Search products" (input)="onSearch($any($event.target).value)" />
+    </div>
+  </div>
+</section>
+
+<!-- Categories Grid -->
+<section class="categories-section">
+  <div class="container">
+    <h2 class="section-title">Shop by Category</h2>
+    <div class="categories-grid">
+      <button *ngFor="let cat of categories; trackBy: trackByName" (click)="toggleCategory(cat)" [class.active]="selectedCategory===cat.name" class="category-card">
+        <img [src]="cat.image" alt="{{cat.name}}" />
+        <div class="cat-body">
+          <strong>{{ cat.name }}</strong>
+          <div class="cat-count" *ngIf="cat.count">{{ cat.count }} items</div>
+        </div>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Products -->
+<section class="products-section">
+  <div class="container">
+    <h2 class="section-title">Featured Products</h2>
+    <div class="products-grid">
+      <div *ngIf="filteredProducts.length === 0" class="empty-msg">No products found.</div>
+      <article *ngFor="let product of filteredProducts; trackBy: trackById" class="product-card">
+        <div class="img-wrap">
+          <img [src]="product.image" [alt]="product.name" />
+          <span class="badge" *ngIf="product.discount">-{{product.discount}}%</span>
+        </div>
+        <div class="product-body">
+          <h3>{{ product.name }}</h3>
+          <p class="price">GHS {{ product.price | number:'1.2-2' }}
+            <span class="orig" *ngIf="product.discount">GHS {{ (product.price / (1 - product.discount/100)) | number:'1.2-2' }}</span>
+          </p>
+          <button class="add-btn" (click)="addToCart(product)">Add to Cart</button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container text-center">
+    <p>© {{ currentYear }} Rahma's Groceries • Accra, Ghana</p>
+    <p class="muted">Fresh • Fast • Affordable</p>
+  </div>
+</footer>
